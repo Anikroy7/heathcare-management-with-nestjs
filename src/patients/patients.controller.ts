@@ -8,7 +8,6 @@ export class PatientsController {
 
     @Post()
     async create(@Body() createPatientDto: CreatePatientDto) {
-        console.log({createPatientDto})
         return this.patientService.create(createPatientDto)
     }
 

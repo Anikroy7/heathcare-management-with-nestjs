@@ -1,11 +1,18 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import { HydratedDocument } from "mongoose";
+import mongoose, { HydratedDocument } from "mongoose";
+import { User } from "src/users/schemas/user.schema";
 
 export type DoctorDocument = HydratedDocument<Doctor>
 
 @Schema({ timestamps: true })
 
 export class Doctor {
+    @Prop({
+        required: true,
+        ref: "User",
+        type: mongoose.Schema.Types.ObjectId,
+    })
+    user: User;
 
     @Prop({ required: true })
     specialization: string;
@@ -18,4 +25,6 @@ export class Doctor {
 }
 
 
-export const doctorSchema = SchemaFactory.createForClass(Doctor)
+export const DoctorSchema = SchemaFactory.createForClass(Doctor)
+
+
