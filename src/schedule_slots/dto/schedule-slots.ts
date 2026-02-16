@@ -18,11 +18,6 @@ export class CreateScheduleSlotDto {
   @IsNotEmpty({ message: 'Schedule reference is required' })
   schedule: string;
 
-  @IsInt({ message: 'Day of week must be a number' })
-  @Min(0, { message: 'Day of week must be between 0 (Sunday) and 6 (Saturday)' })
-  @Max(6, { message: 'Day of week must be between 0 (Sunday) and 6 (Saturday)' })
-  @IsNotEmpty({ message: 'Day of week is required' })
-  day_of_week: number;
 
   @IsString()
   @IsNotEmpty({ message: 'Start time is required' })

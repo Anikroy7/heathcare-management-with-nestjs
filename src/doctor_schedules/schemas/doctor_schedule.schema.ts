@@ -1,6 +1,5 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import e from "express";
-import mongoose, { HydratedDocument } from "mongoose";
+import mongoose, { HydratedDocument, Types } from "mongoose";
 import { Doctor } from "src/doctors/schemas/doctor.schema";
 
 
@@ -14,12 +13,11 @@ export class DoctorSchedule {
         type: mongoose.Schema.Types.ObjectId,
         ref: "Doctor"
     })
-    doctor: Doctor;
+    doctor: Types.ObjectId;
 
     @Prop({
         required: true
     })
-    day_of_week: number;
 
     @Prop({
         required: true,
@@ -55,11 +53,11 @@ export class DoctorSchedule {
 export const DoctorScheduleSchema = SchemaFactory.createForClass(DoctorSchedule);
 
 
-DoctorScheduleSchema.index(
+/* DoctorScheduleSchema.index(
     {
         doctor: 1,
         day_of_week: 1
     }, {
     unique: true
 }
-)
+) */
