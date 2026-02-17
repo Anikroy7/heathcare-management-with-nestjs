@@ -1,7 +1,7 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
-import {  InjectModel } from '@nestjs/mongoose';
+import { InjectModel } from '@nestjs/mongoose';
 import { Patient } from './schemas/patient.schema';
-import {  Model } from 'mongoose';
+import { Model } from 'mongoose';
 import { CreatePatientDto } from './dto/create-patient.dto';
 import { User, UserRole } from 'src/users/schemas/user.schema';
 import bcrypt from "bcrypt";
@@ -40,6 +40,10 @@ export class PatientsService {
         })
 
         return newPatient.save();
+    }
+
+    async findAll(): Promise<Patient[]> {
+        return await this.patientModel.find({}).populate("user");
     }
 
 }

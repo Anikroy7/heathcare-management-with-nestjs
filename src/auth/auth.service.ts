@@ -13,12 +13,12 @@ export class AuthService {
     async login(loginDto: LoginDto) {
         const user = await this.userModel.findOne({ email: loginDto.email });
         if (!user) {
-            throw new HttpException('Wrong email/password!', HttpStatus.NOT_FOUND);
+            throw new HttpException('Wrong email or password!', HttpStatus.NOT_FOUND);
         }
         const matchedPassword = await bcrypt.compare(loginDto.password, user.password)
 
         if (!matchedPassword) {
-            throw new HttpException('Wrong email/password!', HttpStatus.NOT_FOUND);
+            throw new HttpException('Wrong email or password!', HttpStatus.NOT_FOUND);
         }
         const jwtPayload = {
             userId: user._id,

@@ -11,4 +11,9 @@ export class PatientsController {
         return this.patientService.create(createPatientDto)
     }
 
+    @Get()
+    findAll() {
+        return this.patientService.findAll()
+    }
+
 }
