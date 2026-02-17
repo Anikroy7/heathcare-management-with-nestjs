@@ -1,8 +1,7 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import mongoose, { HydratedDocument } from "mongoose";
-import { DoctorSchedule } from "src/doctor_schedules/schemas/doctor_schedule.schema";
+import mongoose, { HydratedDocument, Types } from "mongoose";
+import { ScheduleSlot } from "src/schedule_slots/schemas/schedule_slots.schema";
 import { Doctor } from "src/doctors/schemas/doctor.schema";
-import { Patient } from "src/patients/schemas/patient.schema";
 
 export enum AppointmentStatus {
     VISITED = "visited",
@@ -19,7 +18,7 @@ export class Appointment {
         ref: "Patient",
         type: mongoose.Schema.Types.ObjectId,
     })
-    patient: Patient;
+    patient: Types.ObjectId;
 
     @Prop({
         required: true,
@@ -30,10 +29,10 @@ export class Appointment {
 
     @Prop({
         required: true,
-        ref: "DoctorSchedule",
+        ref: "ScheduleSlot",
         type: mongoose.Schema.Types.ObjectId,
     })
-    schedule: DoctorSchedule;
+    schedule: ScheduleSlot;
 
     @Prop({
         default: AppointmentStatus.PENDING,

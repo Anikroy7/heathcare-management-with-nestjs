@@ -43,4 +43,8 @@ export class DoctorsService {
 
         return newDoctor.save();
     }
+    
+    async getAllDoctors() {
+        return await this.doctorModel.find({}).populate('user', 'name email phone');
+    }
 }

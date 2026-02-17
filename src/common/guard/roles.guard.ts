@@ -1,5 +1,5 @@
 
-import { Injectable, CanActivate, ExecutionContext } from '@nestjs/common';
+import { Injectable, CanActivate, ExecutionContext, ForbiddenException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { UserRole } from 'src/users/schemas/user.schema';
 import { ROLES_KEY } from '../decorator/roles.decorator';
@@ -13,11 +13,23 @@ export class RolesGuard implements CanActivate {
       context.getHandler(),
       context.getClass(),
     ]);
+    
     if (!requiredRoles) {
       return true;
     }
+    
     const { user } = context.switchToHttp().getRequest();
-    console.log('RolesGuardssd',user, requiredRoles, requiredRoles.some((role) => user.roles?.includes(role)))
-    return requiredRoles.some((role) => user.role?.includes(role));
+    
+    if (!user) {
+      throw new ForbiddenException('Authentication required');
+    }
+    
+    const hasRole = requiredRoles.includes(user.role);
+    
+    if (!hasRole) {
+      throw new ForbiddenException('Insufficient permissions');
+    }
+    
+    return true;
   }
 }

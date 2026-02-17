@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import mongoose, { HydratedDocument } from "mongoose";
+import mongoose, { HydratedDocument, Types } from "mongoose";
 import { User } from "src/users/schemas/user.schema";
 
 export type DoctorDocument = HydratedDocument<Doctor>
@@ -12,7 +12,7 @@ export class Doctor {
         ref: "User",
         type: mongoose.Schema.Types.ObjectId,
     })
-    user: User;
+    user: Types.ObjectId;
 
     @Prop({ required: true })
     specialization: string;

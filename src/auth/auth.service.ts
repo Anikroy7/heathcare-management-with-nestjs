@@ -27,14 +27,15 @@ export class AuthService {
         };
 
         const accessToken = jwt.sign(jwtPayload, process.env.ACCESS_TOKEN_SECRET, {
-            expiresIn: "1h",
+            expiresIn: "1d",
         });
 
         return {
             accessToken,
             user: {
                 email: user.email,
-                role: user.role
+                role: user.role,
+                _id: user._id
             }
         };
     }

@@ -13,8 +13,8 @@ import {
 
 export class CreateDoctorScheduleDto {
   @IsMongoId({ message: 'Invalid doctor ID format' })
-  @IsNotEmpty({ message: 'Doctor is required' })
-  doctor: string;
+  @ValidateIf((o) => o.doctor !== undefined)
+  doctor?: string;
 
   @IsString()
   @IsNotEmpty({ message: 'Start time is required' })

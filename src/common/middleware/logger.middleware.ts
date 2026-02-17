@@ -7,13 +7,14 @@ export class LoggerMiddleware implements NestMiddleware {
   use(req: Request, _res: Response, next: NextFunction) {
     const time = new Date().toISOString();
     const token = req.headers.authorization?.split(' ')[1];
+    console.log('sdgaasdgds',{token})
     if (!token) {
       throw new HttpException("You are not authorized!", HttpStatus.UNAUTHORIZED);
     }
 
     const decoded = jwt.verify(
       token,
-      "ajgasdghasklgj35t3@%#%Gasdjgsdgadsg"
+      process.env.ACCESS_TOKEN_SECRET
     );
 
     req.user = decoded;

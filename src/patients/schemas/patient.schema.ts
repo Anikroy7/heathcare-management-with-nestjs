@@ -18,7 +18,7 @@ export class Patient {
         ref: "User",
         type: mongoose.Schema.Types.ObjectId,
     })
-    user: User;
+    user: Types.ObjectId;
 
     @Prop({ required: true })
     date_of_birth: Date;
