@@ -59,13 +59,43 @@ export class AppointmentsService {
             .populate('patient')
             .populate({
                 path: 'schedule',
-                populate: {
-                    path: 'schedule',
-                    model: 'DoctorSchedule'
-                }
+                model: 'DoctorSchedule'
+            })
+            .populate({
+                path: 'scheduleSlot',
+                model: "ScheduleSlot"
             })
             .lean()
             .exec();
+    }
+
+    async allAppointmentsForDoctorSchedule(scheduleId: string) {
+        const schedule = await this.appointment.findOne({
+            schedule: scheduleId
+        })
+            .populate({
+                path: 'doctor',
+                model: "Doctor"
+            })
+            .populate({
+                path: 'patient',
+                populate: {
+                    path: 'user',
+                    model: 'User',
+                    select: 'name email phone'
+                }
+            })
+            .populate({
+                path: 'schedule',
+                model: 'DoctorSchedule'
+            })
+            .populate({
+                path: 'scheduleSlot',
+                model: 'ScheduleSlot'
+            }).lean().exec()
+
+
+        return schedule;
     }
 
 

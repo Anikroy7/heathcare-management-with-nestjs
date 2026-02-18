@@ -29,10 +29,17 @@ export class Appointment {
 
     @Prop({
         required: true,
+        ref: "DoctorSchedule",
+        type: mongoose.Schema.Types.ObjectId,
+    })
+    schedule: Types.ObjectId;
+
+    @Prop({
+        required: true,
         ref: "ScheduleSlot",
         type: mongoose.Schema.Types.ObjectId,
     })
-    schedule: ScheduleSlot;
+    scheduleSlot: Types.ObjectId;
 
     @Prop({
         default: AppointmentStatus.PENDING,

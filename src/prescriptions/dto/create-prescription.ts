@@ -15,6 +15,14 @@ export class CreatePrescriptionDto {
   @IsNotEmpty({ message: 'Appointment ID is required' })
   appointment: string;
 
+  @IsMongoId({ message: 'Invalid patient ID' })
+  @IsNotEmpty({ message: 'Patient ID is required' })
+  patient: string;
+
+  @IsMongoId({ message: 'Invalid doctor ID' })
+  @IsNotEmpty({ message: 'Doctor ID is required' })
+  doctor: string;
+
   @IsString()
   @IsNotEmpty({ message: 'Prescription description is required' })
   @MinLength(10, { message: 'Description should be at least 10 characters' })

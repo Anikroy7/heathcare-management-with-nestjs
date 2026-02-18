@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Req, UseGuards } from '@nestjs/common';
 import { CreateAppointmentDto } from './dto/create-appointment';
 import { AppointmentsService } from './appointments.service';
 import { Roles } from 'src/common/decorator/roles.decorator';
@@ -19,8 +19,15 @@ export class AppointmentsController {
 
     @Get('/user')
     @UseGuards(JwtAuthGuard)
-    async getAppointmentsForUser(@Req() req){
+    async getAppointmentsForUser(@Req() req) {
         const userId = req?.user?.userId;
         return this.appointmentService.findAppointmentsByPatientId(userId)
+    }
+
+    @Get('/:scheduleId')
+    @UseGuards(JwtAuthGuard)
+    @Roles(UserRole.DOCTOR)
+    async allAppointmentsForDoctorSchedule(@Param('scheduleId') scheduleId: string) {
+        return this.appointmentService.allAppointmentsForDoctorSchedule(scheduleId)
     }
 }

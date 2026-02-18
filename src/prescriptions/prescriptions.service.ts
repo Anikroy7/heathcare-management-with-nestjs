@@ -17,4 +17,11 @@ export class PrescriptionsService {
         return await newPrescriptionDto.save();
     }
 
+    async getPrescriptionForAppointmentId(appointmentId:string){
+        const prescription= await this.prescription.findOne({
+            appointment: appointmentId
+        })
+        return prescription
+    }
+
 }
